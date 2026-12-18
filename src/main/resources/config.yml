@@ -14,7 +14,6 @@ settings:
     equipped: "&aШапка &f%name% &aнадета."
     unequipped: "&7Шапка снята."
     not-owned: "&cУ игрока нет шапки &f%id%&c. Выдайте её: /scos give %player% %id%"
-    slot-busy: "&cСлот головы занят другим предметом."
     reloaded: "&aКонфиги перезагружены."
     pack-generated: "&aШаблон ресурспака создан: &f%path%"
     gave: "&aИгроку &f%player% &aвыдана шапка &f%id%&a."

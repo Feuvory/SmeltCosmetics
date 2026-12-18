@@ -73,8 +73,6 @@ public final class ScosCommand implements CommandExecutor, TabCompleter {
         }
         if (plugin.getHatManager().equip(target, hat.getId())) {
             plugin.getHatManager().sendMessage(target, "equipped", Map.of("name", hat.getName()));
-        } else {
-            plugin.getHatManager().sendMessage(target, "slot-busy");
         }
     }
 

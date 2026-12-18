@@ -128,7 +128,10 @@ public final class HatManager {
     }
 
     /**
-     * Надевает шапку в слот головы.
+     * Надевает шапку в слот головы. Проверка слота отсутствует:
+     * если там был обычный шлем, он возвращается в инвентарь
+     * (при нехватке места — дропается рядом с игроком).
+     *
      * @return true при успехе
      */
     public boolean equip(Player player, String hatId) {
@@ -138,7 +141,9 @@ public final class HatManager {
         }
         ItemStack helmet = player.getInventory().getHelmet();
         if (helmet != null && !isHatItem(helmet)) {
-            return false; // слот занят чужим предметом
+            var leftover = player.getInventory().addItem(helmet);
+            leftover.values().forEach(item ->
+                    player.getWorld().dropItemNaturally(player.getLocation(), item));
         }
         player.getInventory().setHelmet(buildHatItem(hat));
         plugin.getPlayerDataManager().setEquipped(player.getUniqueId(), hat.getId());
@@ -173,7 +178,11 @@ public final class HatManager {
                 || player.hasPermission("smeltcosmetics.hat.*");
     }
 
-    /** Применяет кадр flipbook к надетому предмету. */
+    /**
+     * Применяет кадр flipbook к надетому предмету.
+     * Важно: getHelmet() возвращает копию, поэтому предмет
+     * обязательно записывается обратно в инвентарь.
+     */
     public void applyFrame(Player player, NamespacedKey model) {
         ItemStack helmet = player.getInventory().getHelmet();
         if (helmet == null || !isHatItem(helmet)) {
@@ -182,6 +191,7 @@ public final class HatManager {
         ItemMeta meta = helmet.getItemMeta();
         meta.setItemModel(model);
         helmet.setItemMeta(meta);
+        player.getInventory().setHelmet(helmet);
     }
 
     public Component colorize(String text) {
