@@ -1,0 +1,115 @@
+# ═══════════════════════════════════════════════════════════
+#  SmeltCosmetics — меню шапок для DeluxeMenus
+#  Установка: скопируйте в plugins/DeluxeMenus/menus/
+#  Открытие: /dm open hats_menu
+#
+#  Логика:
+#   - видимость шапки: %smeltcosmetics_has_<id>% (права или /scos give)
+#   - статус «надета»:  %smeltcosmetics_wearing_<id>% → подсветка LORE
+#   - клик:             [PLAYERCOMMAND] scos toggle <id>
+#     (DeluxeMenus выполнит команду от имени игрока)
+# ═══════════════════════════════════════════════════════════
+
+menu_title: "&6&lШапки"
+open_command: hats_menu
+size: 27
+open_requirement:
+  requirements:
+    permission:
+      type: has permission
+      permission: smeltcosmetics.use
+      deny_commands:
+        - "[message] &cКосметика недоступна."
+
+items:
+  # ── Пример шапки: crown ──────────────────────────────────
+  crown:
+    material: PAPER
+    slot: 10
+    display_name: "&6&lКорона"
+    lore:
+      - "&7Анимированная корона."
+      - ""
+      - "%smeltcosmetics_wearing_crown% == true ? &a▶ Надета : &7Нажми, чтобы надеть"
+    view_requirement:
+      requirements:
+        has_hat:
+          type: string equals
+          input: "%smeltcosmetics_has_crown%"
+          output: "true"
+    left_click_commands:
+      - "[player] scos toggle crown"
+      - "[refresh]"
+    right_click_commands:
+      - "[player] scos toggle crown"
+      - "[refresh]"
+
+  # ── Пример шапки: halo ───────────────────────────────────
+  halo:
+    material: PAPER
+    slot: 12
+    display_name: "&e&lНимб"
+    lore:
+      - "&7Крутится над головой."
+      - ""
+      - "%smeltcosmetics_wearing_halo% == true ? &a▶ Надета : &7Нажми, чтобы надеть"
+    view_requirement:
+      requirements:
+        has_hat:
+          type: string equals
+          input: "%smeltcosmetics_has_halo%"
+          output: "true"
+    left_click_commands:
+      - "[player] scos toggle halo"
+      - "[refresh]"
+    right_click_commands:
+      - "[player] scos toggle halo"
+      - "[refresh]"
+
+  # ── Пример шапки: cap ────────────────────────────────────
+  cap:
+    material: PAPER
+    slot: 14
+    display_name: "&bКепка"
+    lore:
+      - "&7Просто кепка."
+      - ""
+      - "%smeltcosmetics_wearing_cap% == true ? &a▶ Надета : &7Нажми, чтобы надеть"
+    view_requirement:
+      requirements:
+        has_hat:
+          type: string equals
+          input: "%smeltcosmetics_has_cap%"
+          output: "true"
+    left_click_commands:
+      - "[player] scos toggle cap"
+      - "[refresh]"
+    right_click_commands:
+      - "[player] scos toggle cap"
+      - "[refresh]"
+
+  # ── Заглушка для шапок, которых у игрока нет ─────────────
+  locked:
+    material: GRAY_DYE
+    slot: 16
+    display_name: "&8&l???"
+    lore:
+      - "&7Эта шапка ещё не открыта."
+      - "&7Ищите её в кейсах и наградах!"
+
+  # ── Кнопка снять шапку ───────────────────────────────────
+  unequip:
+    material: BARRIER
+    slot: 22
+    display_name: "&cСнять шапку"
+    lore:
+      - "%smeltcosmetics_hat% != none ? &7Сейчас надета: &f%smeltcosmetics_hat_name% : &7Шапка не надета."
+    left_click_commands:
+      - "[player] scos unequip %player_name%"
+      - "[refresh]"
+
+  # ── Декоративное заполнение ──────────────────────────────
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots: [0,1,2,3,4,5,6,7,8,18,19,20,21,23,24,25,26]
+    display_name: " "

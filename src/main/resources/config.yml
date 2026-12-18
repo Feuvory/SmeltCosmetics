@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════
+#  SmeltCosmetics — основной конфиг
+# ═══════════════════════════════════════════════════════════
+
+settings:
+  # Период автосохранения players.yml (в тиках, 20 тиков = 1 секунда)
+  autosave-interval-ticks: 6000
+  # Сообщения (цвета через &)
+  messages:
+    prefix: "&8[&6SmeltCosmetics&8] &7"
+    no-permission: "&cНедостаточно прав."
+    hat-not-found: "&cШапка &f%id% &cне найдена."
+    player-not-found: "&cИгрок &f%player% &cне в сети."
+    equipped: "&aШапка &f%name% &aнадета."
+    unequipped: "&7Шапка снята."
+    not-owned: "&cУ игрока нет шапки &f%id%&c. Выдайте её: /scos give %player% %id%"
+    slot-busy: "&cСлот головы занят другим предметом."
+    reloaded: "&aКонфиги перезагружены."
+    pack-generated: "&aШаблон ресурспака создан: &f%path%"
+    gave: "&aИгроку &f%player% &aвыдана шапка &f%id%&a."
+    took: "&7У игрока &f%player% &7изъята шапка &f%id%&7."
+
+pack:
+  # pack_format для Minecraft 1.21.4
+  format: 46
+  description: "SmeltCosmetics hats"

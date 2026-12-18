@@ -1,0 +1,5 @@
+com/smeltcosmetics/command/ScosCommand.class
+com/smeltcosmetics/papi/SmeltExpansion.class
+com/smeltcosmetics/pack/PackTemplateGenerator.class
+com/smeltcosmetics/listener/PlayerListener.class
+com/smeltcosmetics/hat/Hat.class

@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════════════════════
+#  SmeltCosmetics — каталог шапок
+#
+#  Для каждой шапки:
+#    name          — отображаемое название (цвета через &)
+#    material      — базовый предмет (рекомендуется PAPER)
+#    item-model    — статичная модель, NamespacedKey вида namespace:path
+#    frames        — список моделей-кадров (flipbook-анимация).
+#                    Если задан и flipbook: true, item_model будет
+#                    переключаться между кадрами.
+#    frame-interval — интервал смены кадра в тиках (20 = 1 сек)
+#    animation:
+#      flipbook:    — включить смену кадров
+#      display-mode: — ItemDisplay-оверлей над головой
+#      display-type: bob | spin | pulse
+# ═══════════════════════════════════════════════════════════
+
+hats:
+  crown:
+    name: "&6&lКорона"
+    material: PAPER
+    item-model: "smeltcosmetics:hat_crown"
+    frames:
+      - "smeltcosmetics:hat_crown_f1"
+      - "smeltcosmetics:hat_crown_f2"
+      - "smeltcosmetics:hat_crown_f3"
+    frame-interval: 6
+    animation:
+      flipbook: true
+      display-mode: true
+      display-type: bob
+
+  halo:
+    name: "&e&lНимб"
+    material: PAPER
+    item-model: "smeltcosmetics:hat_halo"
+    animation:
+      flipbook: false
+      display-mode: true
+      display-type: spin
+
+  cap:
+    name: "&bКепка"
+    material: PAPER
+    item-model: "smeltcosmetics:hat_cap"
+    animation:
+      flipbook: false
+      display-mode: false
+      display-type: bob

@@ -1,0 +1,9 @@
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/SmeltCosmetics.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/animation/AnimationManager.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/command/ScosCommand.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/hat/Hat.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/hat/HatManager.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/listener/PlayerListener.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/manager/PlayerDataManager.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/pack/PackTemplateGenerator.java
+/mnt/agents/output/SmeltCosmetics/src/main/java/com/smeltcosmetics/papi/SmeltExpansion.java

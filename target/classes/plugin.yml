@@ -1,0 +1,22 @@
+name: SmeltCosmetics
+version: '1.0.0'
+main: com.smeltcosmetics.SmeltCosmetics
+api-version: '1.21'
+author: SmeltCosmetics
+description: Cosmetic hats with Blockbench models, flipbook animation and PlaceholderAPI.
+softdepend: [PlaceholderAPI]
+commands:
+  scos:
+    description: SmeltCosmetics main command
+    usage: /scos <equip|unequip|toggle|give|take|reload|pack|list>
+    permission: smeltcosmetics.use
+permissions:
+  smeltcosmetics.use:
+    description: Base command access
+    default: true
+  smeltcosmetics.admin:
+    description: Admin commands (give/take/reload/pack)
+    default: op
+  smeltcosmetics.hat.*:
+    description: Allows equipping every hat without /scos give
+    default: op
